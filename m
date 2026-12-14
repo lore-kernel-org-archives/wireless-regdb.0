@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB4E606A31A
-	for <wireless-regdb@archiver.kernel.org>; Fri, 11 Dec 2026 04:46:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC16606A31D
+	for <wireless-regdb@archiver.kernel.org>; Mon, 14 Dec 2026 06:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zI6Zl/EY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQd4TeG/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RBbz5VCt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw6Hug5F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,56 +14,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PSg6QE+HXw/SPNPa4xbcJ4uZIXPAjX5GiXLPP0asv8g=; b=zI6Zl/EYPL6x8bA/2V8oVJ+WND
-	vVLQJnjw3uCJJuHLOrUpZIJ1zNZzlI9o397Pb8ZOIbyQHlZOcBXJDAr3W0cyMFeXp5/jqQH9nUkSN
-	a2ITdmqrr4w/rJbSmVRIjQivR8ka6hcAun4Jkr8HyodzYzbrYqwh2bJRNNTeT0KXD0NDHZZb4LGSc
-	+06wOiQM3cuOckV4kzKkKZGaBZPqO2BGVzPrMMo559v4a3yCKB0gecmWrVE6pME2L3YcsO5kHLTpl
-	+cKKmIYY4wlildZHDHIyGGMqowL2/4JsZu+vJharM56/A+i3exaZnsXWujWDPUB51nwTaKQ09i3/3
-	S3VfuwTA==;
+	bh=V/tMAzcJmu8K+XGyEXkOO4+y/1X+PPaiqo71LPs1JuQ=; b=RBbz5VCtap95HLLJg4bbpHZKVt
+	vMgNMh/E5XcwYgFoleEgi9uwBdvmJf7i24aAMf7si/BYljMC2g1O6xts7vs4gKCFbaOmfWn7RInJo
+	sewn+hmkjWd2SYeDAFqWeYNRouQgeNLx86fv6kGyDGMlSgiJSksg3mAiXzWTPmO0FQZBXV7GPZSyX
+	Ky6sOOV+VZU7gA2RQyXZfNRAnJBDH9Er/ydXWHjp/uIli97f/wWYtkWx1YlLjXVUC6FFfH46Wa5/x
+	TJxoW9Ryb15ijuDB/5dwRm/KoUpPxorVMJKle8fuP9oEwr4IPbOyyaf7ldau0qElytcz+Xp+ejYBY
+	gCMHB3/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbsX3-0000000HI3Y-1UFd;
-	Fri, 11 Dec 2026 04:46:57 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xcztL-00000006Ng5-251O;
+	Mon, 14 Dec 2026 06:50:35 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbsX2-0000000HI3J-0Z3v
+	id 1xcztK-00000006Nff-0qep
 	for wireless-regdb@lists.infradead.org;
-	Fri, 11 Dec 2026 04:46:56 +0000
+	Mon, 14 Dec 2026 06:50:34 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3BF896010B
-	for <wireless-regdb@lists.infradead.org>; Fri, 11 Dec 2026 04:46:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E79EA1F00A04
-	for <wireless-regdb@lists.infradead.org>; Fri, 11 Dec 2026 04:46:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7FB7044679
+	for <wireless-regdb@lists.infradead.org>; Mon, 14 Dec 2026 06:50:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B5C1F01564
+	for <wireless-regdb@lists.infradead.org>; Mon, 14 Dec 2026 06:50:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796964414;
-	bh=PSg6QE+HXw/SPNPa4xbcJ4uZIXPAjX5GiXLPP0asv8g=;
+	s=k20260515; t=1797231033;
+	bh=V/tMAzcJmu8K+XGyEXkOO4+y/1X+PPaiqo71LPs1JuQ=;
 	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=WQd4TeG/zlmm9QFrU7eY1iiARv5fkards0wfovCnOzgB3ds5ehbwYTq0N9lHSzVfn
-	 gxQbBEKE4J2dHh1ZwWACemhPffg89U1wFtW7bhqtLsKQnTh4rJgyRxzdLxQiUCUGuT
-	 HPzOMJWY/PvBT6Mr66yveCLutNavIF1pjU6+v4BcBLnYfjxfjaG2hdSeM7dMnle0mG
-	 z3Rumj5o7h+zvq3XBJlfVpLCnoyszfuLNz1xXPYyz60IzoRDuP76LfmJdQXojTsSUv
-	 erNUjVfklaL22Dv3OBtD8ERT7qfsQINU0gz1tt3HxfCuImluAj+XPhdoyro2SMzXp2
-	 wivemADv8WRbQ==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b03b687d6fso4601071fa.1
-        for <wireless-regdb@lists.infradead.org>; Thu, 10 Dec 2026 20:46:54 -0800 (PST)
-X-Gm-Message-State: AB4q+uFNdIECspokbh7Zd8hZIpYaZQ0xfTI8Q1RR416dAQIR7YLeDk6a
-	o+s8knAzC7xNGtBDGzlRRpEIocXMOja3oqW1mIpagT5CXm/sSQZXatYAJXKaneqmmhi7TjVpw9R
-	cqVJPRyqMXNLsQW0zuEW6wTq9buvtk8Q=
-X-Received: by 2002:a05:6512:1243:b0:5bf:e643:cb75 with SMTP id
- 2adb3069b0e04-5c50555ef8bmr281255e87.48.1796964413398; Thu, 10 Dec 2026
- 20:46:53 -0800 (PST)
+	b=Hw6Hug5FRDnJfqLH9fpeRtfW8PX4Ga8/efLFPPQzFsRfII/HIAwPQIUMn7CCFu2wf
+	 /PADGOMVSJKCHVNhW+6c81ciAOVV4WtgMgPQd78FEZPBPjwVQoOlbrW/ZVnVPSvtT2
+	 7vnOhyBU5EzC8l2ABBfvu6kWh1q3fpyJhK3Tn5tyKSaOA+UAgiHXP3WwFspCsiMvXZ
+	 yuC/yPwk8voecrNR8afR4pZn/rnZubqi41zFovTsauAe9abJBFKz8yUD2G1SRydkdZ
+	 LHBbv05hfDNnaM8ZhT6GkbEU0NWdJEzHqVJVnAgmrmMO4fGppjlLfkJfeoiuZeHSI0
+	 GOs83D7KqaNtw==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3ace304021eso24799691fa.2
+        for <wireless-regdb@lists.infradead.org>; Sun, 13 Dec 2026 22:50:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGLzITRWIT0WSRaRf3SCrjEutKEz0GxtPYEEn4/xJ8bhFlTO+PV48jGq3wfreFDoacPq+YUqe3FGDBIaNAwUg==@lists.infradead.org
+X-Gm-Message-State: AB4q+uHshdRuG+Wo/ezCvd/qA4mL/gPWf+yfHtObOy4eTys5QMk/0lfZ
+	ePy/VczoBDr1f1vRsAP8979aGszbn9eh2ExdG40aTaW9v8Yv+79NgJJqr/VRa+MUEAIPxY8SOAO
+	7M5QTAazO2N9lxGAhJKgRlCUXH36qSyQ=
+X-Received: by 2002:a05:651c:2114:b0:3b0:1749:a49b with SMTP id
+ 38308e7fff4ca-3b4597a2bcamr16257381fa.8.1797231031841; Sun, 13 Dec 2026
+ 22:50:31 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CACnMqVp-UtqhmLthv9zutVNwO+5Czp4vs3ZhNFjG+eO9TsxbxA@mail.gmail.com>
-In-Reply-To: <CACnMqVp-UtqhmLthv9zutVNwO+5Czp4vs3ZhNFjG+eO9TsxbxA@mail.gmail.com>
+References: <6b360a27f945ce367d27ef477a3174bcebca9d7e.camel@hotmail.com>
+In-Reply-To: <6b360a27f945ce367d27ef477a3174bcebca9d7e.camel@hotmail.com>
 From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 11 Dec 2026 12:46:41 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67acx57Fw8EEYkqgsOe2DATwdpD_U3rEOrv=KmrMSo=HA@mail.gmail.com>
-X-Gm-Features: Aa3M54rFUbPVwOSZDJI822zT29F7ohqZxJCoXVZG0VdLz2NIc3v9uVLPMkjUSvw
-Message-ID: <CAGb2v67acx57Fw8EEYkqgsOe2DATwdpD_U3rEOrv=KmrMSo=HA@mail.gmail.com>
-Subject: Re: wireless-regdb: GE (Georgia) is missing 5470-5725 and 5725-5875 MHz
-To: Edward B <mellaidev@gmail.com>
-Cc: wireless-regdb@lists.infradead.org
+Date: Mon, 14 Dec 2026 14:50:19 +0800
+X-Gmail-Original-Message-ID: <CAGb2v66NkvwnR0HeAJUc=SWQ5EiEi3+SzDo72y1VVrhgtZLu1g@mail.gmail.com>
+X-Gm-Features: Aa3M54pUKxyzocUNcb08ppjL6JQvz70kKtvIZDekEJcLQl2XoFfpEBYaaq14i4Q
+Message-ID: <CAGb2v66NkvwnR0HeAJUc=SWQ5EiEi3+SzDo72y1VVrhgtZLu1g@mail.gmail.com>
+Subject: Re: wireless-regdb: Update regulatory rules for Pakistan (PK) on 5GHz
+To: Iconium 21 <iconium21@hotmail.com>
+Cc: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, 
+	"wireless-regdb@lists.infradead.org" <wireless-regdb@lists.infradead.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: wireless-regdb@lists.infradead.org
@@ -77,44 +79,46 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/wireless-regdb>,
  <mailto:wireless-regdb-request@lists.infradead.org?subject=subscribe>
 Reply-To: wens@kernel.org
 Sender: "wireless-regdb" <wireless-regdb-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 6, 2026 at 6:21=E2=80=AFAM Edward B <mellaidev@gmail.com> wrote=
-:
->
-> Hello,
->
-> I noticed this while testing a Linux Wi-Fi device in Georgia.
->
-> The GE (Georgia) entry in db.txt allows only 5150-5350 MHz on 5 GHz.
-> The national frequency plan of the Georgian National Communications
-> Commission (GNCC) also allows WAS/RLAN in the upper bands:
->
-> https://comcom.ge/uploads/other/14/14075.pdf
-> Annex 1, Table 3 (interface requirements for broadband data
-> transmission systems, including WAS/RLAN):
->
-> - 5150-5350 MHz: 200 mW averaged EIRP, indoor only
-> - 5470-5725 MHz: 1 W averaged EIRP, DFS/TPC (EN 301 893)
-> - 5725-5875 MHz: 2 W averaged EIRP, max spectral density
->   100 mW/MHz (EN 302 502, ECC/REC (06)04), no indoor-only note
->
-> Because of this, Linux devices in Georgia that follow the AP's
-> country code (GE) cannot see networks on channels 100-140 and
-> 149-165, while such networks are legal there.
->
-> Could you please review the GE entry against this document?
-> I may have missed an earlier report about 5470-5725 MHz; this one
-> also covers 5725-5875 MHz.
+Hi,
 
-This has been updated in the repository. I just haven't tagged a new
-release yet.
+On Sat, Nov 7, 2026 at 8:34=E2=80=AFPM Iconium 21 <iconium21@hotmail.com> w=
+rote:
+>
+> It has come to my attention that wireless-regdb is using references
+> from 2024 for Pakistan (PK), causing huge congestion at the 5GHz band.
+> It has not been updated to the later 2025 framework for SRDs and other
+> IoT devices. Please allow the following ranges for 5GHz WLAN band:
+> 5.150=E2=80=905.350GHz (<=3D200mW)
+> 5.470=E2=80=905.725GHz (<=3D200mW)
+> 5.725=E2=80=905.875GHz (<=3D1000mW)
+
+But the SRD framework doesn't say it supersedes the WLAN framework. It
+just carried over the frequency and power limit tables from the 2022
+version. And it has a lower power limit for 2.4 GHz compared to the
+WLAN one.
+
+Please ask the PTA for reconciliation of the two frameworks. Otherwise we
+don't know which to follow.
+
+And I also suggest asking which DFS region is required.
 
 
 ChenYu
+
+> Source:
+> https://www.pta.gov.pk/assets/media/2025-12-18-Revised-IoT-and-SRD-Framew=
+ork-18-Dec-2025.pdf
+> As pta.gov.pk is often blocked for non-pakistani users, i'm also
+> providing an attachment
+>
+>
+> --
+>  <iconium21@hotmail.com>
 
