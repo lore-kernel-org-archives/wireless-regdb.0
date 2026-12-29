@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6153606A31F
-	for <wireless-regdb@archiver.kernel.org>; Tue, 29 Dec 2026 07:13:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98D2606A31F
+	for <wireless-regdb@archiver.kernel.org>; Tue, 29 Dec 2026 07:19:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VSwXQV7W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MLa6vqlN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -13,40 +13,40 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7HX+JrfUeYWiWa9Rx7RpCrxh/Nd2p/1oNsBfS0MHUHw=; b=VSwXQV7Wsu7fScuWcbhwaOh8LK
-	Eoxa3w/4hMnmnTgiJcN4TzoAjT1+s/B4R2736a3HAJFBgc4hC0KwZkiFozp0nSZ6iBnaf26gBjo2/
-	GvJrwldlA8DEG4FmgSOMxMm+kYWkYSYDqAalhCmBSk5XlHtp4VzBPDJ1fRHnfmn9U4OSHqJ7IrQlh
-	q/xsDocipuwZRIWdvcx+0qrumWVEqkGSOsCAJ2GeUa6iG7whzOXZQTtLE4FwCbsCyZFFd5KZJr2Xf
-	fQSWoSBUYE132+6XmbqexGLy2HMFKO5dDBSeyMRyEpbqpnuSwh1DZ5eb21icGWYgULOdgsXfBAwHy
-	SYsrSx0w==;
+	bh=XCEVfE10fYnzxrA7UpFxlHsK5HhXagH1UFlMkdN9CmI=; b=MLa6vqlNmdymZX56DzrxL92xWk
+	g9k3p4qAz9+5TyYPgjKRI6ZwbiFMn4Bv4hT2mC+fYMcOpSkV3cL4B9t4BiJ3SA6uXcIHxprYjzUtt
+	DtGhR03E+HfIMrb4e4XAsxeLOmRxlHKhfnSmisEPo4bPGY6RR8EurH/b20Z2VHnEm7K0Y+wi+2WB3
+	smQ6+sUAABx3pN98Nz7kzlAWpqG03/rgZ8OnbFPlAObsoDJTn5F5VV5XXMqG/W2q/Khyl/2rfiTlC
+	p6uCK39ttkQN4DH7lnKH0Ra/aXx3ocl/UhdGJY3RDVDw2wkphDNenGgjNVWzxyvZjIjyAjerie6qz
+	3IE95LHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiROW-00000003WHe-0PE3;
-	Tue, 29 Dec 2026 07:13:16 +0000
-Received: from [140.112.30.76] (helo=wens.tw)
+	id 1xiRUL-00000003WaH-45vT;
+	Tue, 29 Dec 2026 07:19:17 +0000
+Received: from mirror2.csie.ntu.edu.tw ([140.112.30.76] helo=wens.tw)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiROS-00000003WHD-3H4B
+	id 1xiRUJ-00000003WZL-0dbp
 	for wireless-regdb@lists.infradead.org;
-	Tue, 29 Dec 2026 07:13:15 +0000
+	Tue, 29 Dec 2026 07:19:16 +0000
 Received: by wens.tw (Postfix, from userid 1000)
-	id 496CA5FDFB; Tue, 29 Dec 2026 15:13:05 +0800 (CST)
+	id 696106018D; Tue, 29 Dec 2026 15:19:10 +0800 (CST)
 From: Chen-Yu Tsai <wens@kernel.org>
 To: wireless-regdb@lists.infradead.org
 Cc: Chen-Yu Tsai <wens@kernel.org>,
 	Ping-Ke Shih <pkshih@realtek.com>,
 	linux-wireless@vger.kernel.org,
 	Mohammad Alhomoud <moalhomo@gmail.com>
-Subject: [PATCH] wireless-regdb: Update regulatory info for Saudi Arabia (SA)
-Date: Tue, 29 Dec 2026 15:13:02 +0800
-Message-ID: <20261229071303.3791184-1-wens@kernel.org>
+Subject: [PATCH v2] wireless-regdb: Update regulatory info for Saudi Arabia (SA)
+Date: Tue, 29 Dec 2026 15:19:08 +0800
+Message-ID: <20261229071909.3793879-1-wens@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_231313_021027_64DDDF87 
-X-CRM114-Status: GOOD (  10.14  )
-X-Spam-Score: 0.2 (/)
+X-CRM114-CacheID: sfid-20261228_231915_383293_0808C0A0 
+X-CRM114-Status: GOOD (  10.61  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: wireless-regdb@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,15 +90,18 @@ Reported-by: Mohammad Alhomoud <moalhomo@gmail.com>
 Closes: https://lore.kernel.org/wireless-regdb/CAEAEWWvOXxk=Bu0=F233pDiOQh-Yg7upu4d8NrcfyY2DWPKf=g@mail.gmail.com/
 Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 ---
+Changes since v1:
+- Fixed rules for 5470-5725 MHz and 60 GHz
+
 Note that the 6 GHz TPC reduction is a conservative choice. The
 regulatory text is unclear on whether the reduction was adopted or
 not.
-
+---
  db.txt | 24 ++++++++++++++++++------
  1 file changed, 18 insertions(+), 6 deletions(-)
 
 diff --git a/db.txt b/db.txt
-index 4ddf8a6..c7ae25c 100644
+index 4ddf8a6..c787bd7 100644
 --- a/db.txt
 +++ b/db.txt
 @@ -1890,13 +1890,25 @@ country RW: DFS-FCC
@@ -122,14 +125,14 @@ index 4ddf8a6..c7ae25c 100644
 +	# 200 mW with TPC (RI117 / EN 301 893); 3 dB less without TPC
 +	(5250 - 5350 @ 80), (20), NO-OUTDOOR, DFS, AUTO-BW, wmmrule=ETSI
 +	# 1000 mW with TPC (RI117 / EN 301 893); 3 dB less without TPC
-+	(5470 - 5725 @ 160), (20), DFS, wmmrule=ETSI
++	(5470 - 5725 @ 160), (27), DFS, wmmrule=ETSI
 +	# short range devices (ETSI EN 300 440)
 +	(5725 - 5875 @ 80), (25 mW)
 +	# Client max is 250 mW, capped at 200 mW by 10 mW/MHz PSD at 20 MHz;
 +	# RI117 also mandates TPC, so 3 dB less without TPC
 +	(5925 - 7125 @ 320), (100 mW), NO-OUTDOOR
 +	# 60 GHz band channels 1-6 (ETSI EN 302 567)
-+	(57000 - 71000 @ 2160), (1000 mW)
++	(57000 - 71000 @ 2160), (10000 mW), NO-OUTDOOR
  
  # SE as part of EU/CEPT accepted decisions 2005/513/EC (5GHz RLAN, EN 301 893)
  # and 2006/771/EC (amended by 2008/432/EC, Short-Range Devices, EN 300 440)
