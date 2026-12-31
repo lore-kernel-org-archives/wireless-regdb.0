@@ -2,111 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48CFB606A31F
-	for <wireless-regdb@archiver.kernel.org>; Thu, 31 Dec 2026 07:25:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BBA606A31F
+	for <wireless-regdb@archiver.kernel.org>; Thu, 31 Dec 2026 11:39:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XxMa2JdV;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pr91+7ub
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qmYTmxmu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQKTo67I
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1hk8vms16slJbSUM3R55E6wbIAn+Hss8tEFMPyNg4NI=; b=XxMa2JdV1c5AqGdbwYjSjNpGcv
-	KNUgKB5yyaVhGXp3btNlMGJBDrzDvQajLdjhsjaqKx6B9RzZvU89wWsW/FhAUhVO9KLdEtw7OUG1l
-	0auY/u6S2mXlzZaI73RmiISvfT5yV1UoRJbi+REHj34ZLlzrXBUYmyT/5CCwjm3oqdbTRQ/AxZXTf
-	5VPwDjjwxLQJ3Rcv82bOvjn2bXFqiIpxmU+ntcVWBx28v/7PhUXJ7Ffr8N1ynegybD5/cf2LiMEb5
-	moekNGh1sRlNN3Oc5krYcrOlsUHK2KdyPGPs3ss6YuiVNw0P+Llik+S+DiThPu6cIfvphEVQxR53c
-	PrswH+4w==;
+	bh=4DZpuQwOw85QbOThydyQ8xOpcxsXLkLD454N8W3pCto=; b=qmYTmxmuIUBE/7aA8Cd02KmyVX
+	yXOfyDeJfp3Lor3zyRWyhIDTKIext5bibHwoF38GWegozDIoxPLZ8riDkzjzKiJ4SGl8Gxa1dY8W5
+	vUa8UkuzZj5CFzw7zZODV/S7XLV/GgleumRypNCi6BlBiKGmmwndqPuZgfK/TSb1uoy/EAg7g7fNA
+	Iu8cmkOROJDs3iGBEaBZwHPPDWWeP7sBdRs0qXRZ2lt3PVLrqNPwUpFTaJsjzYobV27G/lTJqU2NO
+	lmWYFn+j+ut93VT8KW8m+nq0E86ES9vMtJFLbofZDXmuAOOW/k5Q/M1HoqXdt6MBJbXzoojDYLxfM
+	c0AZltwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjAXR-00000006zcr-4BGY;
-	Thu, 31 Dec 2026 07:25:30 +0000
-Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xjAXP-00000006zcQ-0t8E
+	by bombadil.infradead.org with esmtp (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjEVV-000000002tI-3n6M;
+	Thu, 31 Dec 2026 11:39:45 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
+	by bombadil.infradead.org with esmtps (Exim 4.100.3 #2 (Red Hat Linux))
+	id 1xjEVU-000000002tB-2UUI
 	for wireless-regdb@lists.infradead.org;
-	Thu, 31 Dec 2026 07:25:28 +0000
-Received: by mail-ej1-x630.google.com with SMTP id a640c23a62f3a-c5588e01920so1206114566b.0
-        for <wireless-regdb@lists.infradead.org>; Wed, 30 Dec 2026 23:25:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798701925; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WbwVKkwxMhjlQSAinmGVGjOpsGje8kWel6n0lQ5veVDXd18B/YSEwr6dfaCJZpXiNo
-         yzW3bx6DmauLzoM+xic2NF8V4UvQEHMYBrjxjWTrSUBU2QoIOr2EcaNwMkntTi7h6KT6
-         ebtk+2RcFqb7vI2vGOuKbYrn5FUymn4qT8vZdFaz8NubiCufJ3wYIRo3MyGH2r6Yhz2u
-         MqM8vtKS8W2uDJElg6wTeu9ZjNMLrJLJpX77W04duB1WCfrWAKTqk3779rqhGCLsIVrB
-         ypJ62na5QMzSKwGG13p2AEUswKYyyWUoRHCly+S6rOSdYIDdVt3696KXZq8FMCWSc8UC
-         24PQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=1hk8vms16slJbSUM3R55E6wbIAn+Hss8tEFMPyNg4NI=;
-        fh=zEjs4na2E33PaJWL9wE98zonyf1m3HmFc9Csn/R2X38=;
-        b=JP0heic7VYjSbEvPQzC5wZj1BR08PjWvBqDVNFz2l3q2VXXHj5U7OQkjuOJ5hCXGIG
-         zRwwiVSJy6uLGDy3D8VxDaV7FSeFkxfC4k5D84yklS6Vc/NgP57VfMt7d8Tzu576pGFM
-         iW4C974sdU9+BjDvg+iu+YZ/iMPIfcJESftauQmIHY95jbxxiqMjE/tWqG9Jr3tvB259
-         wOWA06aa9/XfuRZMpS4qZj+SF9XAhqWgfGbetRxHCkeRJad5kVeAFuAnRB95v60fQH5b
-         J5TDHTjN/0NCyX2i25OcP7R/VpPyn2DQH8YQIwikcjUMnofIYzTmu8ordofTUIM0Joww
-         ZhyA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798701925; x=1799306725; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1hk8vms16slJbSUM3R55E6wbIAn+Hss8tEFMPyNg4NI=;
-        b=Pr91+7ub5ZjHd7K5I1rZeFivUbp8hPKqpB1H8E3oS//Itq8Oi1quzVvsOtzKiUJbMd
-         RklZIKNG8XcaR8b7te/b2oEA/F5Davfi24/iI2OZ9Lock1ExNvwqDYtDC0Z1ZCU6c4vR
-         e93JxP7J1B9FMW4lhSnYAKBOVsUBA5eMjF82OS16+m3rlOLX9A4Uv9mnrPszlmo4oLLo
-         VWlVI9szRVzqdpl63LCqYugMlUP2gbO4tfWVueHV1Pxh6QM/+kYjiGhTBA1dCm25vn4D
-         rYZ0P/fCAQXtPaNweuQCdvhrECCbOl8M8GhLmsVsdWhXsGxbYrX7yv51LQJ2ew1JWdYf
-         U53Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798701925; x=1799306725;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1hk8vms16slJbSUM3R55E6wbIAn+Hss8tEFMPyNg4NI=;
-        b=X8rPKeMp9W2bSS6OY9j6uvKLdSkSaJXEr6ui2n8qMcalcuknG/DL1qXSdMxQRqPx5X
-         R+f3SnsOLQxc1KqJ1rpPe3lhIydQNLib7IIGaS7UOWtv/q/NH46ouXX1HZ7pS1/d1XaS
-         OJtSQDeI8nuFc3MVXiXCXp33zh0jlnXWVvpACubcka3bIgy0bM1c0KKE7CP4x/IG43YH
-         UZAaJvpWqDBE3nFxzqJje1gBciXoyCSCQbS8vw8xurJlBcontV4ls4V2pXS4DTWpa7bV
-         UO4kSmX5h5vovqW+9qExSML4wclOSlKGSupM/eyN+h9oLlL5sG2Q9VDBjdQ0Vd7o40G4
-         sbnA==
-X-Gm-Message-State: AB4q+uHhL4JBcr8hNb9hLFxWtdnZij2cY04xsIz3uq+K2SRi7FS93uX/
-	thM8VOZS1/P+FkSM8R3MJyZhvU8pDNrzEKAspEbzrVxn6bzhQsfbVA5WAQ7ag3GcbGNYmzo2cIB
-	dHdLozmYpbARthSftS0KVO5GK1Zc7gVUu/a+8
-X-Gm-Gg: AZFdTZdt667EzUzrZQaGZyrxIWNHGceiKiL+NBjPf6XkmFin3egFa0D5TH+UcvXFjry
-	hgc2BenPU4caaiV83ZXAzxlg8XdH76o3ebML3Lkod5N1JY9iy6lxJTyVsHvHBvvDHCn+11eV+LB
-	aoBQpVafaiXbKpAl2OENfm4DH3nWojWnxs+2NXAWZliwgXC8FkY67IFmqpg26+kIALLE1kyyMKI
-	pHZVjgaky9DnLgyjGd5E4/Bfw82K5Hv58OcujUg6qq6Lkzsh5eA10opyXSQPeMBaxfbg8Rfy1se
-	XYKXG5FaNBDhYj+s9vTqEFyYd4rPrUQ7oVZYKet6nELVVV+k0hpmgLRcL1b+rvtiikBGxoHkbM9
-	8gAvAQ9l5kAqUssz4uaH/t0X5mrCJ9lAGCBHfMWeqThxVUh6IC9jwrxxs
-X-Received: by 2002:a05:6938:e051:20b0:c5a:7648:40c9 with SMTP id
- a640c23a62f3a-c5a764841f9mr327578766b.20.1798701925127; Wed, 30 Dec 2026
- 23:25:25 -0800 (PST)
+	Thu, 31 Dec 2026 11:39:44 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A9331601F0
+	for <wireless-regdb@lists.infradead.org>; Thu, 31 Dec 2026 11:39:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6294F1F000DE
+	for <wireless-regdb@lists.infradead.org>; Thu, 31 Dec 2026 11:39:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798717183;
+	bh=4DZpuQwOw85QbOThydyQ8xOpcxsXLkLD454N8W3pCto=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=FQKTo67IQaP81fwo09kgx3d91Ry8ZcnRU7psaacTxh5XBfKbUdOQp0lAoEolwXbVe
+	 YpL8ZKvMsLeAXKwuyN4byyChQJUVLvFp2CEcB2IzNOMX1sPqQSkr18df8u+vAthdQs
+	 gPCc9J0cN3UXtmGmVGgVA1mQdkwi4zc9pPtFFUOXaAwzgt3f7cRetYh6r+X25vMcBw
+	 P6GTCO9yfqozJM6zc0FCUSrGQF844Mn/VMFJ+PgnXPI8p2mNFYtevi/rZeanZPNcAC
+	 mwQwZDcQ4HD1zE5XjOowZFXWD/YAd++AAMgBKd4EL2FBcdPJ1bb65FAkWfWwrCffol
+	 yEe5+eVtA9nBA==
+Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7dd8bc634c0so2065144137.3
+        for <wireless-regdb@lists.infradead.org>; Thu, 31 Dec 2026 03:39:43 -0800 (PST)
+X-Gm-Message-State: AB4q+uEFBWXP1woErIlJ9RcekFpgGSyYbRZtzUDd11gJcSJHAp9nwFx7
+	KuQ5f8rtf7a5DE+bVlJR4MBWEXSRtE+LWI+9EJvq7NBiaw7+HKY21BmI+b9CdrvclaQszgoFgwf
+	bk81cx99zmrey+x2AmfrZ6HIM67nM+QQ=
+X-Received: by 2002:a05:6102:3f55:b0:7db:d7c:d5d5 with SMTP id
+ ada2fe7eead31-7ddbfcad0c1mr7263930137.0.1798717182610; Thu, 31 Dec 2026
+ 03:39:42 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261230061619.22539-1-wens@kernel.org>
-In-Reply-To: <20261230061619.22539-1-wens@kernel.org>
-From: Ping-Ke Shih <pkshih@gmail.com>
-Date: Thu, 31 Dec 2026 15:25:12 +0800
-X-Gm-Features: Aa3M54oUuLVLfPKdrkEacH_5JI3atNfxam_klAwM9CFXDzFX3Kx3tDTCOcK8UJs
-Message-ID: <CAHrRpum7nQB1Y0_UcWf7pw7xBzQG=wh5J+MoTCJx8ySedmts4g@mail.gmail.com>
-Subject: Re: [PATCH] wireless-regdb: Add AUTO-BW to 5150-5350 MHz for India (IN)
-To: Chen-Yu Tsai <wens@kernel.org>
+References: <20261229071909.3793879-1-wens@kernel.org> <CAHrRpun5HB4MJ+BE5gP3B00Jj9khPwpcx=9tkH-+2rmDBc14Ug@mail.gmail.com>
+In-Reply-To: <CAHrRpun5HB4MJ+BE5gP3B00Jj9khPwpcx=9tkH-+2rmDBc14Ug@mail.gmail.com>
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Thu, 31 Dec 2026 19:39:30 +0800
+X-Gmail-Original-Message-ID: <CAGb2v652MFedpSavUOcFfQEVsWSKCp5d9dPj=DiG_EZWNJGToQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qEI8DflDzYogcjbtxaLDNVvcjwWn5D1IigdCFMp3JCj6NQi6eeojf3I2M
+Message-ID: <CAGb2v652MFedpSavUOcFfQEVsWSKCp5d9dPj=DiG_EZWNJGToQ@mail.gmail.com>
+Subject: Re: [PATCH v2] wireless-regdb: Update regulatory info for Saudi
+ Arabia (SA)
+To: Ping-Ke Shih <pkshih@gmail.com>
 Cc: wireless-regdb@lists.infradead.org, Ping-Ke Shih <pkshih@realtek.com>, 
-	linux-wireless@vger.kernel.org, 
-	Aashish Sharma <aashish.sharma007.as@gmail.com>
+	linux-wireless@vger.kernel.org, Mohammad Alhomoud <moalhomo@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_232527_256246_42DC1620 
-X-CRM114-Status: UNSURE (   5.45  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: wireless-regdb@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,23 +77,60 @@ List-Post: <mailto:wireless-regdb@lists.infradead.org>
 List-Help: <mailto:wireless-regdb-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/wireless-regdb>,
  <mailto:wireless-regdb-request@lists.infradead.org?subject=subscribe>
+Reply-To: wens@kernel.org
 Sender: "wireless-regdb" <wireless-regdb-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Chen-Yu Tsai <wens@kernel.org> wrote:
+On Thu, Dec 31, 2026 at 3:24=E2=80=AFPM Ping-Ke Shih <pkshih@gmail.com> wro=
+te:
 >
-> Add AUTO-BW to 5150-5350 MHz rules so that the two bands can be combined
-> and used together for a 160 MHz wide channel.
+> Chen-Yu Tsai <wens@kernel.org> wrote:
+> >
+> > Mohammad reported that the country SA entry was missing a rule for the
+> > 5725-5875 MHz band.
+> >
+> > Besides the missing entry, the existing 2.4 GHz and 5 GHz entries are
+> > using old band ranges that line up with the channel boundaries, not the
+> > actual band boundaries commonly used in regulatory text. Also, some of
+> > the power limits are incorrect, and indoor restrictions are missing on
+> > the lower 5 GHz bands.
+> >
+> > Update the rules to follow the regulatory text and references:
+> > - Band boundary frequencies and power limits use numbers from the text
+> > - 5150-5250 MHz bumped to 200 mW
+> > - 5150-5250, 5250-5350 MHz bands gained NO-OUTDOOR flag
+> > - 6 GHz band reduced by PSD to 200 mW then further reduced by 3 dB
+> >   for lack of TPC
+> > - Missing 5.8 GHz and 60 GHz bands added
+> > - wmmrule=3DETSI added (per EN 301 893 in RI117)
+> >
+> > Also update the URL to match the updated domain name, and add the URL
+> > for RI117, which gives the technical restrictions and applicable ETSI
+> > standards.
+> >
+> > Reported-by: Mohammad Alhomoud <moalhomo@gmail.com>
+> > Closes: https://lore.kernel.org/wireless-regdb/CAEAEWWvOXxk=3DBu0=3DF23=
+3pDiOQh-Yg7upu4d8NrcfyY2DWPKf=3Dg@mail.gmail.com/
+> > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 >
-> Reported-by: Aashish Sharma <aashish.sharma007.as@gmail.com>
-> Closes: https://lore.kernel.org/wireless-regdb/CANTG8c2Zr-WD9EiwbpAoksE99TuMngKtkM5jqJDCLqLMCftRUg@mail.gmail.com/
-> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+> Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
+>
+> > +       # Client max is 250 mW, capped at 200 mW by 10 mW/MHz PSD at 20=
+ MHz;
+> > +       # RI117 also mandates TPC, so 3 dB less without TPC
+> > +       (5925 - 7125 @ 320), (100 mW), NO-OUTDOOR
+>
+> Not sure if you intentionally keep this unit in mW? Other rules with 3
+> dB reduction are
+> in unit of dBm. (Not really matter)
 
-Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
+Fixed when applying.
+
+
+ChenYu
 
